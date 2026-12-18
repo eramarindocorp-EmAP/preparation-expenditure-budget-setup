@@ -20,7 +20,6 @@
     </div>
   </header>
 
-  <!-- Filter Bar -->
   <div class="bg-white border-b px-4 py-3 flex flex-wrap gap-3 items-center sticky top-0 z-30 shadow-sm">
     <div class="flex flex-col">
       <label class="text-[10px] text-slate-500 uppercase">Budget Area</label>
@@ -64,29 +63,31 @@
   </div>
 
   <main class="p-4 space-y-4">
-    <!-- KPI Cards -->
     <div id="kpiGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3"></div>
 
-    <!-- Charts -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <div class="bg-white rounded-xl shadow-sm border p-4">
         <div class="text-sm font-semibold text-slate-700 mb-2">Plan Funding by Budget Area</div>
-        <canvas id="chartFunding" height="130"></canvas>
+        <div style="position:relative;height:260px;width:100%">
+          <canvas id="chartFunding"></canvas>
+        </div>
       </div>
       <div class="bg-white rounded-xl shadow-sm border p-4">
         <div class="text-sm font-semibold text-slate-700 mb-2">Donut CAPEX / OPEX / Prepayment</div>
-        <canvas id="chartDonut" height="130"></canvas>
+        <div style="position:relative;height:260px;width:100%">
+          <canvas id="chartDonut"></canvas>
+        </div>
         <div id="donutTotal" class="text-center text-xs text-slate-500 mt-2"></div>
       </div>
     </div>
 
-    <!-- S-Curve -->
     <div class="bg-white rounded-xl shadow-sm border p-4">
       <div class="text-sm font-semibold text-slate-700 mb-2">S-Curve: Plan vs Actual (Kumulatif 90 Hari)</div>
-      <canvas id="chartScurve" height="110"></canvas>
+      <div style="position:relative;height:280px;width:100%">
+        <canvas id="chartScurve"></canvas>
+      </div>
     </div>
 
-    <!-- DP & Batch -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <div class="bg-white rounded-xl shadow-sm border p-4">
         <div class="text-sm font-semibold text-slate-700 mb-3">DP Outstanding & Standby Monitor</div>
@@ -99,13 +100,11 @@
       </div>
     </div>
 
-    <!-- Alerts -->
     <div id="alertsBox" class="bg-white rounded-xl shadow-sm border p-4 hidden">
       <div class="text-sm font-semibold text-slate-700 mb-3">🔔 Critical Alerts</div>
       <div id="alertsList" class="space-y-2"></div>
     </div>
 
-    <!-- Items Table -->
     <div class="bg-white rounded-xl shadow-sm border p-4">
       <div id="itemsTitle" class="text-sm font-semibold text-slate-700 mb-3">Item-Level Budget</div>
       <div class="overflow-x-auto max-h-[420px] overflow-y-auto">
@@ -223,8 +222,15 @@ function renderFunding(data) {
     options: {
       indexAxis: 'y',
       responsive: true,
-      scales: { x: { stacked: true, ticks: { callback: v => (v/1e9).toFixed(0)+'M' } }, y: { stacked: true } },
-      plugins: { tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + fmtIDR(ctx.raw) } } }
+      maintainAspectRatio: false,
+      scales: {
+        x: { stacked: true, ticks: { callback: v => (v/1e9).toFixed(0)+'M' } },
+        y: { stacked: true }
+      },
+      plugins: {
+        legend: { position: 'top' },
+        tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + fmtIDR(ctx.raw) } }
+      }
     }
   });
 }
@@ -236,9 +242,20 @@ function renderDonut(donut) {
     type: 'doughnut',
     data: {
       labels: d.map(x => x.name),
-      datasets: [{ data: d.map(x => x.value), backgroundColor: d.map(x => CLS_COLOR[x.name === 'Prepayment/DP' ? 'DP' : x.name] || '#94a3b8') }]
+      datasets: [{
+        data: d.map(x => x.value),
+        backgroundColor: d.map(x => CLS_COLOR[x.name === 'Prepayment/DP' ? 'DP' : x.name] || '#94a3b8')
+      }]
     },
-    options: { plugins: { tooltip: { callbacks: { label: ctx => ctx.label + ': ' + fmtIDR(ctx.raw) } } } }
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '60%',
+      plugins: {
+        legend: { position: 'bottom' },
+        tooltip: { callbacks: { label: ctx => ctx.label + ': ' + fmtIDR(ctx.raw) } }
+      }
+    }
   });
   document.getElementById('donutTotal').innerHTML = 'Total Base: <b>' + fmtIDR(donut.total || 0) + '</b>';
 }
@@ -256,6 +273,8 @@ function renderScurve(sc) {
       ]
     },
     options: {
+      responsive: true,
+      maintainAspectRatio: false,
       scales: { y: { ticks: { callback: v => (v/1e9).toFixed(0)+'M' } } },
       plugins: { tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + fmtIDR(ctx.raw) } } }
     }
