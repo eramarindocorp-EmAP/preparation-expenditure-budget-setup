@@ -1,0 +1,35 @@
+name: "📝 Update Item Status"
+description: "Ubah status budget item (auto-apply via PR)"
+title: "[MUTATION] Update status — "
+labels: ["mutation", "update-status"]
+body:
+  - type: markdown
+    attributes:
+      value: "Form ini akan otomatis mengubah status item di CSV → JSON → dashboard (~1–2 menit)."
+  - type: input
+    id: item_id
+    attributes:
+      label: "Item ID"
+      description: "Kode item (contoh: A3, C28, E30)"
+      placeholder: "A3"
+    validations:
+      required: true
+  - type: dropdown
+    id: action
+    attributes:
+      label: "Action"
+      options: [update_status]
+      default: 0
+  - type: dropdown
+    id: new_value
+    attributes:
+      label: "New Value"
+      options: [PLANNED, IN_PROGRESS, REALIZED, HOLD]
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: "Reason"
+      description: "Alasan perubahan (untuk audit trail)"
+      placeholder: "Kontrak sudah ditandatangani vendor, milestone tercapai."
