@@ -1,17 +1,353 @@
-﻿<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><title>Eramarindo Command Center</title></head>
-<body>
-<h1>Eramarindo Command Center</h1>
-<p id="status">Memuat data...</p>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eramarindo Command Center</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-100 text-slate-800">
+<div class="min-h-screen">
+  <header class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
+    <div>
+      <div class="text-sm font-bold tracking-wide">ERAMARINDO ENTERPRISE COMMAND CENTER</div>
+      <div id="metaInfo" class="text-[10px] text-slate-400">GitHub Pages · Static API</div>
+    </div>
+    <div class="flex gap-2 text-[10px]">
+      <span id="alertBadge" class="bg-red-600 px-2 py-1 rounded hidden">🔔 0</span>
+      <span class="bg-slate-800 px-2 py-1 rounded">100% GitHub</span>
+    </div>
+  </header>
+
+  <!-- Filter Bar -->
+  <div class="bg-white border-b px-4 py-3 flex flex-wrap gap-3 items-center sticky top-0 z-30 shadow-sm">
+    <div class="flex flex-col">
+      <label class="text-[10px] text-slate-500 uppercase">Budget Area</label>
+      <select id="fArea" class="text-xs border rounded-lg px-2 py-1.5 bg-white">
+        <option value="ALL">Semua Area</option>
+        <option value="JKT">DKI Jakarta</option>
+        <option value="PDG">Padang</option>
+        <option value="KPG">Kupang</option>
+      </select>
+    </div>
+    <div class="flex flex-col">
+      <label class="text-[10px] text-slate-500 uppercase">Class</label>
+      <select id="fCls" class="text-xs border rounded-lg px-2 py-1.5 bg-white">
+        <option value="ALL">Semua</option>
+        <option value="CAPEX">CAPEX</option>
+        <option value="OPEX">OPEX</option>
+        <option value="DP">DP</option>
+      </select>
+    </div>
+    <div class="flex flex-col">
+      <label class="text-[10px] text-slate-500 uppercase">Priority</label>
+      <select id="fPri" class="text-xs border rounded-lg px-2 py-1.5 bg-white">
+        <option value="ALL">Semua</option>
+        <option value="P1">P1</option>
+        <option value="P2">P2</option>
+        <option value="P3">P3</option>
+      </select>
+    </div>
+    <div class="flex flex-col">
+      <label class="text-[10px] text-slate-500 uppercase">Status</label>
+      <select id="fStatus" class="text-xs border rounded-lg px-2 py-1.5 bg-white">
+        <option value="ALL">Semua</option>
+        <option value="PLANNED">PLANNED</option>
+        <option value="IN_PROGRESS">IN_PROGRESS</option>
+        <option value="REALIZED">REALIZED</option>
+        <option value="HOLD">HOLD</option>
+      </select>
+    </div>
+    <button id="btnReset" class="text-xs bg-slate-200 hover:bg-slate-300 px-3 py-1.5 rounded-lg mt-4">Reset</button>
+    <div id="itemCount" class="ml-auto text-[10px] text-slate-400 mt-4">Memuat...</div>
+  </div>
+
+  <main class="p-4 space-y-4">
+    <!-- KPI Cards -->
+    <div id="kpiGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3"></div>
+
+    <!-- Charts -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="bg-white rounded-xl shadow-sm border p-4">
+        <div class="text-sm font-semibold text-slate-700 mb-2">Plan Funding by Budget Area</div>
+        <canvas id="chartFunding" height="130"></canvas>
+      </div>
+      <div class="bg-white rounded-xl shadow-sm border p-4">
+        <div class="text-sm font-semibold text-slate-700 mb-2">Donut CAPEX / OPEX / Prepayment</div>
+        <canvas id="chartDonut" height="130"></canvas>
+        <div id="donutTotal" class="text-center text-xs text-slate-500 mt-2"></div>
+      </div>
+    </div>
+
+    <!-- S-Curve -->
+    <div class="bg-white rounded-xl shadow-sm border p-4">
+      <div class="text-sm font-semibold text-slate-700 mb-2">S-Curve: Plan vs Actual (Kumulatif 90 Hari)</div>
+      <canvas id="chartScurve" height="110"></canvas>
+    </div>
+
+    <!-- DP & Batch -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="bg-white rounded-xl shadow-sm border p-4">
+        <div class="text-sm font-semibold text-slate-700 mb-3">DP Outstanding & Standby Monitor</div>
+        <div id="dpSummary" class="grid grid-cols-3 gap-2 mb-3 text-xs"></div>
+        <div id="dpTable" class="overflow-x-auto"></div>
+      </div>
+      <div class="bg-white rounded-xl shadow-sm border p-4">
+        <div class="text-sm font-semibold text-slate-700 mb-3">Batch Progress — Container Batch 1 & 2</div>
+        <div id="batchList" class="space-y-2"></div>
+      </div>
+    </div>
+
+    <!-- Alerts -->
+    <div id="alertsBox" class="bg-white rounded-xl shadow-sm border p-4 hidden">
+      <div class="text-sm font-semibold text-slate-700 mb-3">🔔 Critical Alerts</div>
+      <div id="alertsList" class="space-y-2"></div>
+    </div>
+
+    <!-- Items Table -->
+    <div class="bg-white rounded-xl shadow-sm border p-4">
+      <div id="itemsTitle" class="text-sm font-semibold text-slate-700 mb-3">Item-Level Budget</div>
+      <div class="overflow-x-auto max-h-[420px] overflow-y-auto">
+        <table class="w-full text-xs">
+          <thead class="sticky top-0 bg-slate-50 border-b">
+            <tr class="text-left text-slate-500">
+              <th class="py-2 px-2">ID</th>
+              <th class="px-2">Item</th>
+              <th class="px-2">Area</th>
+              <th class="px-2">Class</th>
+              <th class="px-2">Pri</th>
+              <th class="px-2">Status</th>
+              <th class="px-2 text-right">Total</th>
+              <th class="px-2 text-right">Actual</th>
+            </tr>
+          </thead>
+          <tbody id="itemsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="text-[10px] text-slate-400 text-center py-4" id="footerMeta"></div>
+  </main>
+</div>
+
 <script>
-fetch('./data/kpi.json').then(r=>r.json()).then(j=>{
-  const k=j.data;
-  document.getElementById('status').innerText =
-    'Items: '+k.item_count+' | Grand Total: IDR '+(k.grand_total/1e9).toFixed(2)+' M';
-}).catch(()=>{
-  document.getElementById('status').innerText='JSON belum ada. Jalankan workflow Build Data.';
+const DATA = './data';
+let ITEMS = [];
+let charts = {};
+
+const AREA = { JKT:'DKI Jakarta', PDG:'Padang', KPG:'Kupang' };
+const CLS_COLOR = { CAPEX:'#3b82f6', OPEX:'#22c55e', DP:'#f97316' };
+const PRI_COLOR = { P1:'#ef4444', P2:'#f59e0b', P3:'#22c55e' };
+
+function fmtIDR(n) {
+  n = Number(n) || 0;
+  const a = Math.abs(n);
+  if (a >= 1e12) return 'IDR ' + (n/1e12).toFixed(2).replace('.',',') + ' T';
+  if (a >= 1e9) return 'IDR ' + (n/1e9).toFixed(2).replace('.',',') + ' M';
+  if (a >= 1e6) return 'IDR ' + (n/1e6).toFixed(1).replace('.',',') + ' jt';
+  return 'IDR ' + Math.round(n).toLocaleString('id-ID');
+}
+
+async function loadAll() {
+  try {
+    const [kpi, items, funding, donut, scurve, alerts, dp, batch, meta] = await Promise.all([
+      fetch(DATA + '/kpi.json').then(r => r.json()),
+      fetch(DATA + '/items.json').then(r => r.json()),
+      fetch(DATA + '/funding_by_area.json').then(r => r.json()),
+      fetch(DATA + '/donut.json').then(r => r.json()),
+      fetch(DATA + '/scurve.json').then(r => r.json()),
+      fetch(DATA + '/alerts.json').then(r => r.json()),
+      fetch(DATA + '/dp_schedule.json').then(r => r.json()),
+      fetch(DATA + '/batch_progress.json').then(r => r.json()),
+      fetch(DATA + '/_meta.json').then(r => r.json()).catch(() => null),
+    ]);
+
+    ITEMS = items.data || [];
+    renderKPI(kpi.data);
+    renderFunding(funding.data || []);
+    renderDonut(donut);
+    renderScurve(scurve.data);
+    renderDP(dp);
+    renderBatch(batch.data || []);
+    renderAlerts(alerts.data || []);
+    renderItems();
+
+    if (meta && meta.generated_at) {
+      const t = meta.generated_at.slice(0,19).replace('T',' ');
+      document.getElementById('metaInfo').textContent = 'GitHub Pages · Generated ' + t;
+      document.getElementById('footerMeta').textContent = 'Static API · GitHub Pages · Generated ' + t;
+    }
+  } catch (err) {
+    console.error(err);
+    document.getElementById('kpiGrid').innerHTML = '<div class="col-span-6 text-red-600 text-sm">Gagal memuat JSON. Pastikan workflow Build Data sukses.</div>';
+  }
+}
+
+function renderKPI(k) {
+  const cards = [
+    ['Plafon', fmtIDR(k.plafon), 'Fixed'],
+    ['Grand Total', fmtIDR(k.grand_total), k.penyerapan_pct.toFixed(2).replace('.',',') + '% plafon'],
+    ['Base Cost', fmtIDR(k.base_cost), 'CAPEX+OPEX+DP'],
+    ['Kontingensi 17,5%', fmtIDR(k.kontingensi), 'dari TC'],
+    ['PPN 11%', fmtIDR(k.ppn), '11% TC'],
+    ['Total Cost (TC)', fmtIDR(k.total_cost), 'Base / 0,825'],
+    ['CAPEX', fmtIDR(k.capex), ''],
+    ['OPEX', fmtIDR(k.opex), ''],
+    ['DP Outstanding', fmtIDR(k.dp_outstanding), 'Paid ' + fmtIDR(k.dp_paid)],
+    ['P1 Progress', k.p1_progress_pct.toFixed(1).replace('.',',') + '%', 'Weighted'],
+    ['HSE Compliance', k.hse_compliance_pct + '%', 'Target'],
+    ['Total Items', k.item_count, 'in DB'],
+  ];
+  document.getElementById('kpiGrid').innerHTML = cards.map(([l,v,s]) => `
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+      <div class="text-xs text-slate-500">${l}</div>
+      <div class="text-lg font-bold text-slate-900 mt-1">${v}</div>
+      <div class="text-[11px] text-slate-400 mt-1">${s}</div>
+    </div>
+  `).join('');
+}
+
+function renderFunding(data) {
+  if (charts.funding) charts.funding.destroy();
+  charts.funding = new Chart(document.getElementById('chartFunding'), {
+    type: 'bar',
+    data: {
+      labels: data.map(d => AREA[d.area] || d.area),
+      datasets: [
+        { label:'CAPEX', data:data.map(d=>d.CAPEX), backgroundColor:'#3b82f6' },
+        { label:'OPEX', data:data.map(d=>d.OPEX), backgroundColor:'#22c55e' },
+        { label:'DP', data:data.map(d=>d.DP), backgroundColor:'#f97316' }
+      ]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      scales: { x: { stacked: true, ticks: { callback: v => (v/1e9).toFixed(0)+'M' } }, y: { stacked: true } },
+      plugins: { tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + fmtIDR(ctx.raw) } } }
+    }
+  });
+}
+
+function renderDonut(donut) {
+  if (charts.donut) charts.donut.destroy();
+  const d = donut.data || [];
+  charts.donut = new Chart(document.getElementById('chartDonut'), {
+    type: 'doughnut',
+    data: {
+      labels: d.map(x => x.name),
+      datasets: [{ data: d.map(x => x.value), backgroundColor: d.map(x => CLS_COLOR[x.name === 'Prepayment/DP' ? 'DP' : x.name] || '#94a3b8') }]
+    },
+    options: { plugins: { tooltip: { callbacks: { label: ctx => ctx.label + ': ' + fmtIDR(ctx.raw) } } } }
+  });
+  document.getElementById('donutTotal').innerHTML = 'Total Base: <b>' + fmtIDR(donut.total || 0) + '</b>';
+}
+
+function renderScurve(sc) {
+  if (!sc) return;
+  if (charts.scurve) charts.scurve.destroy();
+  charts.scurve = new Chart(document.getElementById('chartScurve'), {
+    type: 'line',
+    data: {
+      labels: sc.weeks,
+      datasets: [
+        { label:'Plan', data:sc.plan, borderColor:'#3b82f6', backgroundColor:'rgba(59,130,246,.15)', fill:true, tension:.3 },
+        { label:'Actual', data:sc.actual, borderColor:'#22c55e', backgroundColor:'rgba(34,197,94,.15)', fill:true, tension:.3 }
+      ]
+    },
+    options: {
+      scales: { y: { ticks: { callback: v => (v/1e9).toFixed(0)+'M' } } },
+      plugins: { tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + fmtIDR(ctx.raw) } } }
+    }
+  });
+}
+
+function renderDP(dp) {
+  if (!dp) return;
+  const s = dp.summary;
+  document.getElementById('dpSummary').innerHTML = `
+    <div class="bg-orange-50 p-2 rounded"><div>Total DP</div><div class="font-bold">${fmtIDR(s.total_dp)}</div></div>
+    <div class="bg-green-50 p-2 rounded"><div>Paid</div><div class="font-bold">${fmtIDR(s.paid)}</div></div>
+    <div class="bg-amber-50 p-2 rounded"><div>Outstanding</div><div class="font-bold">${fmtIDR(s.outstanding)}</div></div>
+  `;
+  document.getElementById('dpTable').innerHTML = `
+    <table class="w-full text-xs">
+      <thead><tr class="border-b text-slate-500"><th class="text-left py-1">Vendor</th><th>Area</th><th class="text-right">Total</th><th class="text-right">Outstanding</th></tr></thead>
+      <tbody>${dp.data.map(d => `
+        <tr class="border-b border-slate-100">
+          <td class="py-1">${d.vendor}</td>
+          <td>${AREA[d.area] || d.area}</td>
+          <td class="text-right">${fmtIDR(d.total)}</td>
+          <td class="text-right font-bold text-amber-700">${fmtIDR(d.outstanding)}</td>
+        </tr>`).join('')}</tbody>
+    </table>`;
+}
+
+function renderBatch(list) {
+  document.getElementById('batchList').innerHTML = list.map(b => `
+    <div class="flex items-center gap-2 text-xs">
+      <span class="w-24">${AREA[b.area] || b.area} B${b.batch}</span>
+      <div class="flex-1 bg-slate-100 rounded-full h-3 overflow-hidden">
+        <div class="h-full rounded-full" style="width:${b.progress_pct}%;background:${b.batch===1?'#3b82f6':'#f59e0b'}"></div>
+      </div>
+      <span class="w-16 text-right">${b.delivered}/${b.vol} (${Math.round(b.progress_pct)}%)</span>
+    </div>
+  `).join('');
+}
+
+function renderAlerts(list) {
+  const box = document.getElementById('alertsBox');
+  const badge = document.getElementById('alertBadge');
+  if (!list.length) { box.classList.add('hidden'); badge.classList.add('hidden'); return; }
+  box.classList.remove('hidden'); badge.classList.remove('hidden');
+  badge.textContent = '🔔 ' + list.length;
+  document.getElementById('alertsList').innerHTML = list.map(a => `
+    <div class="p-2 rounded border-l-4 ${a.severity==='RED'?'bg-red-50 border-red-500':'bg-amber-50 border-amber-500'}">
+      <div class="text-xs font-semibold">${a.type}</div>
+      <div class="text-[11px] text-slate-600">${a.message}</div>
+    </div>
+  `).join('');
+}
+
+function renderItems() {
+  const area = document.getElementById('fArea').value;
+  const cls = document.getElementById('fCls').value;
+  const pri = document.getElementById('fPri').value;
+  const status = document.getElementById('fStatus').value;
+
+  const filtered = ITEMS.filter(i =>
+    (area==='ALL'||i.area===area) &&
+    (cls==='ALL'||i.cls===cls) &&
+    (pri==='ALL'||i.pri===pri) &&
+    (status==='ALL'||i.status===status)
+  );
+
+  document.getElementById('itemCount').textContent = filtered.length + ' / ' + ITEMS.length + ' item';
+  document.getElementById('itemsTitle').textContent = 'Item-Level Budget (' + filtered.length + ' item)';
+
+  document.getElementById('itemsBody').innerHTML = filtered.map(it => `
+    <tr class="border-b border-slate-100 hover:bg-slate-50">
+      <td class="py-1.5 px-2 font-mono text-[10px]">${it.id}</td>
+      <td class="px-2 max-w-[220px] truncate">${it.name}</td>
+      <td class="px-2">${it.area}</td>
+      <td class="px-2"><span class="text-[10px] px-1.5 py-0.5 rounded" style="background:${CLS_COLOR[it.cls]}20;color:${CLS_COLOR[it.cls]}">${it.cls}</span></td>
+      <td class="px-2"><span class="text-[10px] px-1.5 py-0.5 rounded text-white" style="background:${PRI_COLOR[it.pri]}">${it.pri}</span></td>
+      <td class="px-2 text-[10px]">${it.status}</td>
+      <td class="px-2 text-right font-mono">${fmtIDR(it.total).replace('IDR ','')}</td>
+      <td class="px-2 text-right font-mono text-slate-500">${it.actual>0?fmtIDR(it.actual).replace('IDR ',''):'—'}</td>
+    </tr>
+  `).join('');
+}
+
+['fArea','fCls','fPri','fStatus'].forEach(id => {
+  document.getElementById(id).addEventListener('change', renderItems);
 });
+document.getElementById('btnReset').addEventListener('click', () => {
+  ['fArea','fCls','fPri','fStatus'].forEach(id => document.getElementById(id).value = 'ALL');
+  renderItems();
+});
+
+loadAll();
 </script>
 </body>
 </html>
