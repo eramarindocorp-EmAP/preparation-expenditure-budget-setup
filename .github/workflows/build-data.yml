@@ -18,14 +18,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
       - name: Hitung KPI dari CSV
         run: python scripts/compute_kpi.py
-
       - name: Commit & Push JSON
         run: |
           git config user.name "github-actions[bot]"
