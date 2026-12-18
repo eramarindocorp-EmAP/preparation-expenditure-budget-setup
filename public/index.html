@@ -1,35 +1,17 @@
 ﻿<!DOCTYPE html>
 <html>
-<head><meta charset="utf-8"><title>Eramarindo Command Center</title>
-<script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-slate-100 p-8">
-<h1 class="text-2xl font-bold">Eramarindo Command Center</h1>
-<p id="status" class="text-slate-600 mt-2">Memuat data KPI...</p>
-<div id="kpi" class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6"></div>
+<head><meta charset="utf-8"><title>Eramarindo Command Center</title></head>
+<body>
+<h1>Eramarindo Command Center</h1>
+<p id="status">Memuat data...</p>
 <script>
-async function load() {
-  try {
-    const r = await fetch('./data/kpi.json');
-    const j = await r.json();
-    const k = j.data;
-    document.getElementById('status').innerText = 'Data loaded (' + k.item_count + ' items)';
-    const fmt = n => 'IDR ' + (n/1e9).toFixed(2) + ' M';
-    document.getElementById('kpi').innerHTML = [
-      ['Plafon', 'IDR ' + (k.plafon/1e12).toFixed(2) + ' T'],
-      ['Grand Total', fmt(k.grand_total)],
-      ['Base Cost', fmt(k.base_cost)],
-      ['Kontingensi', fmt(k.kontingensi)],
-      ['PPN 11%', fmt(k.ppn)],
-      ['CAPEX', fmt(k.capex)],
-      ['OPEX', fmt(k.opex)],
-      ['DP Outstanding', fmt(k.dp_outstanding)]
-    ].map(([l,v]) => `<div class="bg-white rounded-xl shadow p-4"><div class="text-xs text-slate-500">${l}</div><div class="text-lg font-bold">${v}</div></div>`).join('');
-  } catch(e) {
-    document.getElementById('status').innerText = 'Data JSON belum ada. Jalankan workflow Actions Build Data dulu.';
-  }
-}
-load();
+fetch('./data/kpi.json').then(r=>r.json()).then(j=>{
+  const k=j.data;
+  document.getElementById('status').innerText =
+    'Items: '+k.item_count+' | Grand Total: IDR '+(k.grand_total/1e9).toFixed(2)+' M';
+}).catch(()=>{
+  document.getElementById('status').innerText='JSON belum ada. Jalankan workflow Build Data.';
+});
 </script>
 </body>
 </html>
