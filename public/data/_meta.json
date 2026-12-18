@@ -1,6 +1,7 @@
-﻿{
-  "generated_at": "2026-12-18T17:07:00.495019",
-  "version": "1.0.0",
+{
+  "generated_at": "2026-12-18T17:15:48.971499",
+  "version": "1.1.0",
+  "mode": "simulation",
   "items_count": 207,
   "config": {
     "plafon": 2500000000000,

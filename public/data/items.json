@@ -1,4 +1,4 @@
-﻿{
+{
   "data": [
     {
       "id": "A1",
@@ -14,8 +14,8 @@
       "start_w": 1,
       "end_w": 1,
       "div": "EVT",
-      "actual": 350000000.0,
-      "variance": 0.0
+      "actual": 0.0,
+      "variance": 350000000.0
     },
     {
       "id": "A2",
@@ -31,8 +31,8 @@
       "start_w": 1,
       "end_w": 2,
       "div": "EVT",
-      "actual": 150000000.0,
-      "variance": 0.0
+      "actual": 0.0,
+      "variance": 150000000.0
     },
     {
       "id": "A3",
@@ -48,8 +48,8 @@
       "start_w": 1,
       "end_w": 4,
       "div": "LEG",
-      "actual": 180000000.0,
-      "variance": 70000000.0
+      "actual": 0.0,
+      "variance": 250000000.0
     },
     {
       "id": "A4",
@@ -65,8 +65,8 @@
       "start_w": 1,
       "end_w": 4,
       "div": "LEG",
-      "actual": 120000000.0,
-      "variance": 60000000.0
+      "actual": 0.0,
+      "variance": 180000000.0
     },
     {
       "id": "A5",
@@ -82,8 +82,8 @@
       "start_w": 1,
       "end_w": 2,
       "div": "LEG",
-      "actual": 45000000.0,
-      "variance": 0.0
+      "actual": 0.0,
+      "variance": 45000000.0
     },
     {
       "id": "A6",
@@ -116,8 +116,8 @@
       "start_w": 1,
       "end_w": 2,
       "div": "LEG",
-      "actual": 35000000.0,
-      "variance": 0.0
+      "actual": 0.0,
+      "variance": 35000000.0
     },
     {
       "id": "A8",
@@ -218,8 +218,8 @@
       "start_w": 2,
       "end_w": 4,
       "div": "LEG",
-      "actual": 95000000.0,
-      "variance": 0.0
+      "actual": 0.0,
+      "variance": 95000000.0
     },
     {
       "id": "A14",
@@ -235,8 +235,8 @@
       "start_w": 2,
       "end_w": 3,
       "div": "FIN",
-      "actual": 15000000.0,
-      "variance": 0.0
+      "actual": 0.0,
+      "variance": 15000000.0
     },
     {
       "id": "A15",
@@ -303,8 +303,8 @@
       "start_w": 1,
       "end_w": 10,
       "div": "FIN",
-      "actual": 50000000000.0,
-      "variance": 75000000000.0
+      "actual": 0.0,
+      "variance": 125000000000.0
     },
     {
       "id": "A19",
@@ -473,8 +473,8 @@
       "start_w": 4,
       "end_w": 6,
       "div": "AST",
-      "actual": 304000000.0,
-      "variance": 76000000.0
+      "actual": 0.0,
+      "variance": 380000000.0
     },
     {
       "id": "A29",
@@ -677,8 +677,8 @@
       "start_w": 1,
       "end_w": 13,
       "div": "MAR",
-      "actual": 400000000.0,
-      "variance": 1202739726.0
+      "actual": 0.0,
+      "variance": 1602739726.0
     },
     {
       "id": "A41",
@@ -1221,8 +1221,8 @@
       "start_w": 1,
       "end_w": 4,
       "div": "LEG",
-      "actual": 100000000.0,
-      "variance": 50000000.0
+      "actual": 0.0,
+      "variance": 150000000.0
     },
     {
       "id": "C4",
@@ -1255,8 +1255,8 @@
       "start_w": 1,
       "end_w": 2,
       "div": "LEG",
-      "actual": 35000000.0,
-      "variance": 0.0
+      "actual": 0.0,
+      "variance": 35000000.0
     },
     {
       "id": "C6",
@@ -1289,8 +1289,8 @@
       "start_w": 1,
       "end_w": 2,
       "div": "LEG",
-      "actual": 25000000.0,
-      "variance": 0.0
+      "actual": 0.0,
+      "variance": 25000000.0
     },
     {
       "id": "C8",
@@ -1476,8 +1476,8 @@
       "start_w": 1,
       "end_w": 10,
       "div": "FIN",
-      "actual": 18000000000.0,
-      "variance": 27000000000.0
+      "actual": 0.0,
+      "variance": 45000000000.0
     },
     {
       "id": "C19",
@@ -1646,8 +1646,8 @@
       "start_w": 5,
       "end_w": 7,
       "div": "AST",
-      "actual": 114000000.0,
-      "variance": 76000000.0
+      "actual": 0.0,
+      "variance": 190000000.0
     },
     {
       "id": "C29",
@@ -2377,8 +2377,8 @@
       "start_w": 1,
       "end_w": 4,
       "div": "LEG",
-      "actual": 90000000.0,
-      "variance": 40000000.0
+      "actual": 0.0,
+      "variance": 130000000.0
     },
     {
       "id": "E4",
@@ -2411,8 +2411,8 @@
       "start_w": 1,
       "end_w": 2,
       "div": "LEG",
-      "actual": 30000000.0,
-      "variance": 0.0
+      "actual": 0.0,
+      "variance": 30000000.0
     },
     {
       "id": "E6",
@@ -2445,8 +2445,8 @@
       "start_w": 1,
       "end_w": 2,
       "div": "LEG",
-      "actual": 20000000.0,
-      "variance": 0.0
+      "actual": 0.0,
+      "variance": 20000000.0
     },
     {
       "id": "E8",
@@ -2632,8 +2632,8 @@
       "start_w": 1,
       "end_w": 10,
       "div": "FIN",
-      "actual": 15200000000.0,
-      "variance": 22800000000.0
+      "actual": 0.0,
+      "variance": 38000000000.0
     },
     {
       "id": "E19",
@@ -2802,8 +2802,8 @@
       "start_w": 5,
       "end_w": 7,
       "div": "AST",
-      "actual": 114000000.0,
-      "variance": 38000000.0
+      "actual": 0.0,
+      "variance": 152000000.0
     },
     {
       "id": "E29",

@@ -1,14 +1,14 @@
-﻿{
+{
   "data": [
     {
       "type": "DP_OUTSTANDING_HIGH",
       "severity": "AMBER",
-      "message": "DP outstanding Rp 124,800,000,000"
+      "message": "DP outstanding Rp 208,000,000,000 (simulasi)"
     },
     {
       "type": "P1_PROGRESS_LOW",
       "severity": "RED",
-      "message": "P1 progress 28.8% < 50%"
+      "message": "P1 progress 0.0% — mode simulasi/planning"
     }
   ],
   "count": 2

@@ -1,15 +1,15 @@
-﻿{
+{
   "data": [
     {
       "area": "JKT",
       "item": "Dry Container 20ft",
       "batch": 1,
       "vol": 10,
-      "delivered": 8,
-      "progress_pct": 80.0,
+      "delivered": 0,
+      "progress_pct": 0.0,
       "start_w": 4,
       "end_w": 6,
-      "status": "IN_PROGRESS",
+      "status": "PLANNED",
       "delay": 0
     },
     {
@@ -29,11 +29,11 @@
       "item": "Dry Container 20ft",
       "batch": 1,
       "vol": 5,
-      "delivered": 3,
-      "progress_pct": 60.0,
+      "delivered": 0,
+      "progress_pct": 0.0,
       "start_w": 5,
       "end_w": 7,
-      "status": "IN_PROGRESS",
+      "status": "PLANNED",
       "delay": 0
     },
     {
@@ -53,11 +53,11 @@
       "item": "Dry Container 20ft",
       "batch": 1,
       "vol": 4,
-      "delivered": 3,
-      "progress_pct": 75.0,
+      "delivered": 0,
+      "progress_pct": 0.0,
       "start_w": 5,
       "end_w": 7,
-      "status": "IN_PROGRESS",
+      "status": "PLANNED",
       "delay": 0
     },
     {

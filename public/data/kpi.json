@@ -1,4 +1,4 @@
-﻿{
+{
   "data": {
     "plafon": 2500000000000.0,
     "base_cost": 329590691781.0,
@@ -10,13 +10,14 @@
     "capex": 80775691781.0,
     "opex": 40815000000.0,
     "dp_total": 208000000000.0,
-    "dp_paid": 83200000000.0,
-    "dp_outstanding": 124800000000.0,
-    "p1_progress_pct": 28.75980640816819,
+    "dp_paid": 0.0,
+    "dp_outstanding": 208000000000.0,
+    "p1_progress_pct": 0.0,
     "hse_compliance_pct": 100,
     "item_count": 207
   },
   "meta": {
-    "generated_at": "2026-12-18T17:07:00.489876"
+    "generated_at": "2026-12-18T17:15:48.959148",
+    "mode": "simulation"
   }
 }
