@@ -1,0 +1,68 @@
+name: Reset Simulation Actuals
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Kosongkan actual, paid, delivered
+        run: |
+          python - <<'PY'
+          import csv
+
+          # 1. budget_items.csv -> actual = 0
+          p = 'data/budget_items.csv'
+          with open(p, newline='', encoding='utf-8-sig') as f:
+              rows = list(csv.DictReader(f))
+              fields = list(rows[0].keys())
+          for r in rows:
+              r['actual'] = '0'
+          with open(p, 'w', newline='', encoding='utf-8') as f:
+              w = csv.DictWriter(f, fieldnames=fields)
+              w.writeheader()
+              w.writerows(rows)
+
+          # 2. dp_schedule.csv -> belum ada yang dibayar
+          p2 = 'data/dp_schedule.csv'
+          with open(p2, newline='', encoding='utf-8-sig') as f:
+              rows2 = list(csv.DictReader(f))
+              fields2 = list(rows2[0].keys())
+          for r in rows2:
+              r['paid1'] = 'false'
+              r['paid2'] = 'false'
+              r['paid3'] = 'false'
+          with open(p2, 'w', newline='', encoding='utf-8') as f:
+              w = csv.DictWriter(f, fieldnames=fields2)
+              w.writeheader()
+              w.writerows(rows2)
+
+          # 3. batch_progress.csv -> belum ada pengiriman
+          p3 = 'data/batch_progress.csv'
+          with open(p3, newline='', encoding='utf-8-sig') as f:
+              rows3 = list(csv.DictReader(f))
+              fields3 = list(rows3[0].keys())
+          for r in rows3:
+              r['delivered'] = '0'
+              r['status'] = 'PLANNED'
+              r['delay'] = '0'
+          with open(p3, 'w', newline='', encoding='utf-8') as f:
+              w = csv.DictWriter(f, fieldnames=fields3)
+              w.writeheader()
+              w.writerows(rows3)
+          PY
+      - name: Commit perubahan CSV
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "chore(data): reset simulation actuals to 0"
+          git diff --cached --quiet || git push origin main
