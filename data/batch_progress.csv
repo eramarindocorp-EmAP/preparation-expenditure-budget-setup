@@ -1,7 +1,7 @@
 area,item,batch,vol,delivered,start_w,end_w,status,delay
-JKT,Dry Container 20ft,1,10,8,4,6,IN_PROGRESS,0
+JKT,Dry Container 20ft,1,10,0,4,6,PLANNED,0
 JKT,Dry Container 20ft,2,10,0,7,9,PLANNED,0
-PDG,Dry Container 20ft,1,5,3,5,7,IN_PROGRESS,0
+PDG,Dry Container 20ft,1,5,0,5,7,PLANNED,0
 PDG,Dry Container 20ft,2,5,0,8,10,PLANNED,0
-KPG,Dry Container 20ft,1,4,3,5,7,IN_PROGRESS,0
+KPG,Dry Container 20ft,1,4,0,5,7,PLANNED,0
 KPG,Dry Container 20ft,2,4,0,8,10,PLANNED,0
