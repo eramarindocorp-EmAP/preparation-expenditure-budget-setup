@@ -1,0 +1,33 @@
+name: "💰 Update Item Actual"
+description: "Ubah nilai actual spend item"
+title: "[MUTATION] Update actual — "
+labels: ["mutation", "update-actual"]
+body:
+  - type: markdown
+    attributes:
+      value: "Isi angka IDR tanpa titik/koma. Contoh: 180000000 untuk 180 juta."
+  - type: input
+    id: item_id
+    attributes:
+      label: "Item ID"
+      placeholder: "A3"
+    validations:
+      required: true
+  - type: dropdown
+    id: action
+    attributes:
+      label: "Action"
+      options: [update_actual]
+      default: 0
+  - type: input
+    id: new_value
+    attributes:
+      label: "New Value (IDR)"
+      placeholder: "180000000"
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: "Reason"
+      placeholder: "Referensi invoice / PO / berita acara."
