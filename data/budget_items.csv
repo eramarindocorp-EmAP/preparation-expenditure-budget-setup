@@ -1,4 +1,4 @@
-﻿id,name,area,cls,pri,status,vol,unit,rate,start_w,end_w,div,actual
+id,name,area,cls,pri,status,vol,unit,rate,start_w,end_w,div,actual
 A1,Syukuran Eramarindo,JKT,CAPEX,P2,REALIZED,1,Paket,350000000,1,1,EVT,350000000
 A3,Legalitas Corporate (Update),JKT,CAPEX,P1,IN_PROGRESS,1,Paket,250000000,1,4,LEG,180000000
 A10,Peralatan IT & Telekomunikasi,JKT,CAPEX,P1,PLANNED,1,Lot,1250000000,3,7,IT,0

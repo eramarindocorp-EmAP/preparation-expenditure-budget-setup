@@ -1,0 +1,35 @@
+﻿{
+  "generated_at": "2026-12-18T14:12:24.639226",
+  "version": "1.0.0",
+  "items_count": 40,
+  "config": {
+    "plafon": 2500000000000,
+    "kurs_usd": 19000,
+    "ppn_rate": 0.11,
+    "tc_divisor": 0.825,
+    "current_week": 6,
+    "period": "Des 2026 - Feb 2027",
+    "areas": {
+      "JKT": "DKI Jakarta",
+      "PDG": "Padang (Sumbar)",
+      "KPG": "Kupang (NTT)"
+    },
+    "divisions": {
+      "LEG": "Legal & Corsec",
+      "FIN": "Finance",
+      "IT": "IT & Telekomunikasi",
+      "HR": "HR & Training",
+      "HSE": "HSE & Security",
+      "GA": "GA & Building",
+      "SCM": "SCM & Procurement",
+      "FLT": "Fleet Management",
+      "MAR": "Pelayaran & Maritim",
+      "INS": "Asuransi",
+      "EVT": "Event & Corporate",
+      "AST": "Asset/Container",
+      "PRP": "Property",
+      "LOG": "Logistik & Warehouse",
+      "OPS": "Operations"
+    }
+  }
+}

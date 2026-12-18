@@ -1,0 +1,65 @@
+﻿{
+  "data": [
+    {
+      "vendor": "Vendor A",
+      "area": "JKT",
+      "total": 50000000000.0,
+      "b1": 20000000000.0,
+      "b2": 15000000000.0,
+      "b3": 15000000000.0,
+      "paid1": true,
+      "paid2": false,
+      "paid3": false,
+      "paid": 20000000000.0,
+      "outstanding": 30000000000.0,
+      "status": "STANDBY"
+    },
+    {
+      "vendor": "Vendor B",
+      "area": "JKT",
+      "total": 75000000000.0,
+      "b1": 30000000000.0,
+      "b2": 22500000000.0,
+      "b3": 22500000000.0,
+      "paid1": true,
+      "paid2": false,
+      "paid3": false,
+      "paid": 30000000000.0,
+      "outstanding": 45000000000.0,
+      "status": "STANDBY"
+    },
+    {
+      "vendor": "Vendor C",
+      "area": "PDG",
+      "total": 45000000000.0,
+      "b1": 18000000000.0,
+      "b2": 13500000000.0,
+      "b3": 13500000000.0,
+      "paid1": true,
+      "paid2": false,
+      "paid3": false,
+      "paid": 18000000000.0,
+      "outstanding": 27000000000.0,
+      "status": "STANDBY"
+    },
+    {
+      "vendor": "Vendor D",
+      "area": "KPG",
+      "total": 38000000000.0,
+      "b1": 15200000000.0,
+      "b2": 11400000000.0,
+      "b3": 11400000000.0,
+      "paid1": true,
+      "paid2": false,
+      "paid3": false,
+      "paid": 15200000000.0,
+      "outstanding": 22800000000.0,
+      "status": "STANDBY"
+    }
+  ],
+  "summary": {
+    "total_dp": 208000000000.0,
+    "paid": 83200000000.0,
+    "outstanding": 124800000000.0
+  }
+}

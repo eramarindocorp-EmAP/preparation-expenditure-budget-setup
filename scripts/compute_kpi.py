@@ -1,4 +1,4 @@
-﻿import csv, json
+import csv, json
 from decimal import Decimal
 from pathlib import Path
 from datetime import datetime
@@ -14,7 +14,7 @@ TC_DIVISOR = Decimal(str(CONFIG["tc_divisor"]))
 CURRENT_WEEK = int(CONFIG["current_week"])
 
 def load_csv(name):
-    with open(DATA / name, newline="", encoding="utf-8") as f:
+    with open(DATA / name, newline="", encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
 
 def load_items():
@@ -60,7 +60,7 @@ def compute_kpi(items):
 
 def write_json(name, obj):
     path = OUT / name
-    json.dump(obj, open(path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+    json.dump(obj, open(path, "w", encoding="utf-8-sig"), indent=2, ensure_ascii=False)
     print(f"OK {name}")
 
 def main():
