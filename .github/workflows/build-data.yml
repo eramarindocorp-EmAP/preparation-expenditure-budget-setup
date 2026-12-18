@@ -4,15 +4,16 @@ on:
     branches: [main]
     paths: ['data/**.csv', 'data/**.json', 'scripts/compute_kpi.py']
   workflow_dispatch:
-permissions: {contents: write}
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: {token: "${{ secrets.GITHUB_TOKEN }}"}
       - uses: actions/setup-python@v5
-        with: {python-version: '3.11'}
+        with:
+          python-version: '3.11'
       - run: python scripts/compute_kpi.py
       - run: |
           git config user.name "github-actions[bot]"
