@@ -1,0 +1,100 @@
+name: Mutation - Issues to Data
+on:
+  issues:
+    types: [opened, labeled]
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+jobs:
+  process:
+    if: contains(github.event.issue.labels.*.name, 'mutation') || contains(github.event.issue.title, '[MUTATION]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Parse issue form
+        id: parse
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = context.payload.issue.body || '';
+            const extract = (label) => {
+              const re = new RegExp(`### ${label}\\s*\\n\\s*([\\s\\S]+?)(?:\\n###|$)`, 'i');
+              const m = body.match(re);
+              return m ? m[1].trim().replace(/^_No response_$/i, '') : '';
+            };
+            const data = {
+              item_id: extract('Item ID'),
+              action: extract('Action'),
+              new_value: extract('New Value'),
+              reason: extract('Reason'),
+            };
+            core.setOutput('data', JSON.stringify(data));
+            console.log('Parsed:', data);
+      - name: Apply mutation
+        id: mutate
+        env:
+          MUTATION: ${{ steps.parse.outputs.data }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: python scripts/apply_mutation.py
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          title: "data: mutation from issue #${{ github.event.issue.number }}"
+          body: |
+            Auto-applied from #${{ github.event.issue.number }}.
+            ${{ steps.mutate.outputs.summary }}
+            Closes #${{ github.event.issue.number }}
+          branch: "mutation/issue-${{ github.event.issue.number }}"
+          commit-message: "data: apply mutation from issue #${{ github.event.issue.number }}"
+          labels: auto-merge
+          add-paths: |
+            data/*.csv
+            public/data/*.json
+      - name: Auto-merge
+        if: success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const prs = await github.rest.pulls.list({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              head: `${context.repo.owner}:mutation/issue-${context.issue.number}`,
+              state: 'open',
+            });
+            if (prs.data.length > 0) {
+              const pr = prs.data[0];
+              await github.rest.pulls.merge({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: pr.number,
+                merge_method: 'squash',
+              });
+              await github.rest.issues.createComment({
+                issue_number: context.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                body: '✅ Mutation diterapkan dan di-merge. Data akan refresh dalam ~1-2 menit.'
+              });
+              await github.rest.issues.update({
+                issue_number: context.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                state: 'closed',
+              });
+            }
+      - name: Comment on failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '❌ Mutation gagal diproses. Cek log di Actions tab.'
+            });
