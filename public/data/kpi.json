@@ -1,22 +1,22 @@
 ﻿{
   "data": {
     "plafon": 2500000000000.0,
-    "base_cost": 266026191781.0,
-    "total_cost": 322455990037.57574,
-    "kontingensi": 56429798256.57576,
-    "ppn": 35470158904.13333,
-    "grand_total": 357926148941.7091,
-    "penyerapan_pct": 14.317045957668364,
-    "capex": 38406191781.0,
-    "opex": 19620000000.0,
+    "base_cost": 329590691781.0,
+    "total_cost": 399503868825.4545,
+    "kontingensi": 69913177044.45454,
+    "ppn": 43945425570.8,
+    "grand_total": 443449294396.2545,
+    "penyerapan_pct": 17.73797177585018,
+    "capex": 80775691781.0,
+    "opex": 40815000000.0,
     "dp_total": 208000000000.0,
     "dp_paid": 83200000000.0,
     "dp_outstanding": 124800000000.0,
-    "p1_progress_pct": 32.29836606298535,
+    "p1_progress_pct": 28.75980640816819,
     "hse_compliance_pct": 100,
-    "item_count": 40
+    "item_count": 207
   },
   "meta": {
-    "generated_at": "2026-12-18T14:12:24.589218"
+    "generated_at": "2026-12-18T16:44:10.903736"
   }
 }
