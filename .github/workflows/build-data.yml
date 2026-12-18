@@ -1,4 +1,5 @@
-﻿name: Build Data (CSV -> JSON)
+permissions:
+  contents: write﻿name: Build Data (CSV -> JSON)
 on:
   push:
     branches: [main]
